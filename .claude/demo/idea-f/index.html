@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>WOMED — Idea F · Refined Hanok</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f3ead6;
+        --paper-deep: #ebe0c6;
+        --paper-soft: #f8f1de;
+        --ink: #1a1610;
+        --ink-2: #3c3426;
+        --ink-3: #6e6450;
+        --ink-4: #9a907a;
+        --seal: #9a2a2a;
+        --celadon: #5c7a6c;
+        --line: #c8b88c;
+        --font-scale: 1;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html, body {
+        background: #cdbc8e;
+        color: var(--ink);
+        font-family: "Gowun Batang", "Nanum Myeongjo", serif;
+        font-weight: 400;
+        font-size: calc(15px * var(--font-scale));
+        line-height: 1.85;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ==== 한지 질감 — 다듬은 버전 ====
+         - baseFrequency 를 낮춰(0.6~0.75) 결이 더 부드럽게
+         - opacity 를 약하게 (0.1~0.15)
+         - 따뜻한 블롯 (radial) 으로 종이 얼룩
+         - 가로 결 선을 아주 흐리게 */
+      .frame {
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background-color: var(--paper);
+        background-image:
+          /* 따뜻한 블롯 1~3 */
+          radial-gradient(ellipse 260px 160px at 18% 18%, rgba(160,118,60,0.07), transparent 60%),
+          radial-gradient(ellipse 320px 220px at 82% 42%, rgba(140,100,50,0.06), transparent 60%),
+          radial-gradient(ellipse 280px 180px at 40% 82%, rgba(180,140,80,0.05), transparent 60%),
+          /* 가로 결 (매우 흐리게) */
+          repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 3px,
+            rgba(120, 94, 50, 0.015) 3px,
+            rgba(120, 94, 50, 0.015) 4px
+          ),
+          /* SVG 섬유 노이즈 (data URI) */
+          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+          linear-gradient(180deg, var(--paper-soft), var(--paper-deep));
+        background-attachment: local;
+      }
+      .frame::before {
+        /* 가장자리 살짝 어둡게 (종이 결 끝) */
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 100% 100% at 50% 40%, transparent 60%, rgba(100, 70, 30, 0.08) 100%);
+        pointer-events: none;
+        z-index: 1;
+      }
+      .frame > * { position: relative; z-index: 2; }
+
+      /* 공통 장식 — 처마 라인 (SVG) 와 문살 */
+      .eaves {
+        display: block;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* ==== Splash ==== */
+      .splash {
+        position: fixed;
+        inset: 0;
+        background: var(--paper);
+        background-image:
+          radial-gradient(ellipse 320px 220px at 50% 40%, rgba(160,118,60,0.08), transparent 65%),
+          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+          linear-gradient(180deg, var(--paper-soft), var(--paper-deep));
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: opacity 0.9s ease;
+        padding: 32px;
+      }
+      .splash.hidden { opacity: 0; pointer-events: none; }
+      .splash .eaves-top {
+        width: 260px;
+        height: 44px;
+        color: var(--ink);
+        opacity: 0.85;
+      }
+      .splash-card {
+        border: 1px solid var(--line);
+        padding: 48px 38px 40px;
+        text-align: center;
+        background: rgba(248, 241, 222, 0.35);
+        margin-top: -6px;
+        position: relative;
+      }
+      .splash-card::before,
+      .splash-card::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border: 1px solid var(--ink);
+      }
+      .splash-card::before {
+        top: -1px; left: -1px;
+        border-right: none; border-bottom: none;
+      }
+      .splash-card::after {
+        bottom: -1px; right: -1px;
+        border-left: none; border-top: none;
+      }
+      .splash .kicker-en {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 12px;
+        letter-spacing: 6px;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+      .splash .brush {
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 800;
+        font-size: 52px;
+        color: var(--ink);
+        margin: 20px 0 8px;
+        letter-spacing: 14px;
+        padding-left: 14px;
+      }
+      .splash .sub-kr {
+        font-family: "Nanum Myeongjo", serif;
+        font-size: 13px;
+        color: var(--ink-2);
+        letter-spacing: 4px;
+      }
+      .splash-seal {
+        display: inline-block;
+        margin-top: 30px;
+        width: 52px;
+        height: 52px;
+        background: var(--seal);
+        color: var(--paper);
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 800;
+        font-size: 13px;
+        line-height: 52px;
+        letter-spacing: 2px;
+        box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--seal);
+        transform: rotate(-5deg);
+        position: relative;
+      }
+      .splash .date {
+        margin-top: 24px;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 14px;
+        letter-spacing: 5px;
+        color: var(--ink-3);
+      }
+      .splash .tap {
+        margin-top: 44px;
+        font-size: 11px;
+        letter-spacing: 6px;
+        color: var(--seal);
+        animation: blink 2.2s ease-in-out infinite;
+        font-weight: 500;
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+
+      /* ==== Hero ==== */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        padding: 32px 28px 48px;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-eaves {
+        width: 100%;
+        height: 36px;
+        color: var(--ink);
+        opacity: 0.75;
+        margin-bottom: 14px;
+      }
+      .hero-photo {
+        position: relative;
+        flex: 1;
+        overflow: hidden;
+      }
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        min-height: 60vh;
+        object-fit: cover;
+        filter: sepia(0.3) saturate(0.9) contrast(0.95);
+      }
+      .hero-photo::after {
+        /* 창호 문살 오버레이 (세밀) */
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, transparent calc(25% - 1px), var(--paper) calc(25% - 1px), var(--paper) 25%, transparent 25%),
+          linear-gradient(90deg, transparent calc(50% - 1px), var(--paper) calc(50% - 1px), var(--paper) 50%, transparent 50%),
+          linear-gradient(90deg, transparent calc(75% - 1px), var(--paper) calc(75% - 1px), var(--paper) 75%, transparent 75%),
+          linear-gradient(0deg, transparent calc(33% - 1px), var(--paper) calc(33% - 1px), var(--paper) 33%, transparent 33%),
+          linear-gradient(0deg, transparent calc(66% - 1px), var(--paper) calc(66% - 1px), var(--paper) 66%, transparent 66%);
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .hero-caption {
+        text-align: center;
+        padding: 28px 8px 0;
+      }
+      .hero-kicker {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 12px;
+        letter-spacing: 5px;
+        color: var(--celadon);
+        text-transform: uppercase;
+      }
+      .hero-names {
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 800;
+        font-size: 40px;
+        letter-spacing: 14px;
+        padding-left: 14px;
+        color: var(--ink);
+        margin-top: 10px;
+      }
+      .hero-names .amp {
+        color: var(--seal);
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-weight: 300;
+        letter-spacing: 0;
+        margin: 0 4px;
+      }
+      .hero-date {
+        margin-top: 14px;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        letter-spacing: 5px;
+        font-size: 13px;
+        color: var(--ink-3);
+      }
+      .dday-box {
+        margin-top: 12px;
+        display: inline-block;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 5px 16px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--ink-2);
+      }
+
+      /* ==== Section ==== */
+      section {
+        padding: 84px 28px;
+        position: relative;
+      }
+      /* 섹션 구분선 — 문살 패턴 */
+      section + section::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 28px; right: 28px;
+        height: 18px;
+        background:
+          linear-gradient(90deg, transparent 0, transparent 6px, var(--line) 6px, var(--line) 7px, transparent 7px),
+          linear-gradient(0deg, transparent 0, transparent 6px, var(--line) 6px, var(--line) 7px, transparent 7px);
+        background-size: 14px 9px, 9px 14px;
+        opacity: 0.45;
+      }
+
+      .kicker {
+        text-align: center;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 12px;
+        letter-spacing: 5px;
+        color: var(--celadon);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+      .title {
+        text-align: center;
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 26px;
+        letter-spacing: 10px;
+        padding-left: 10px;
+        margin-bottom: 6px;
+      }
+      .title-hanja {
+        text-align: center;
+        font-family: "Nanum Myeongjo", serif;
+        font-size: 12px;
+        letter-spacing: 5px;
+        color: var(--ink-4);
+        margin-bottom: 28px;
+      }
+      .bar-ink {
+        width: 28px;
+        height: 2px;
+        background: var(--ink);
+        margin: 0 auto 30px;
+      }
+
+      /* 인사말 */
+      .greeting {
+        text-align: center;
+        font-family: "Nanum Myeongjo", serif;
+        font-size: 15px;
+        line-height: 2.2;
+        color: var(--ink);
+      }
+      .greeting em {
+        font-style: normal;
+        color: var(--seal);
+        font-weight: 700;
+      }
+
+      /* 신랑/신부 */
+      .couple {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+      .couple figure { text-align: center; }
+      .couple .ph {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 3/4;
+        overflow: hidden;
+      }
+      .couple img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: sepia(0.22) saturate(0.9) contrast(0.96);
+      }
+      .couple .ph::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--ink);
+        pointer-events: none;
+      }
+      .couple .role {
+        margin-top: 16px;
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 6px;
+        color: var(--seal);
+      }
+      .couple .name {
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: 8px;
+        padding-left: 8px;
+        margin-top: 4px;
+      }
+      .couple .parents {
+        color: var(--ink-3);
+        font-size: 11px;
+        margin-top: 4px;
+        letter-spacing: 1px;
+      }
+      .couple .divider {
+        align-self: center;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        color: var(--seal);
+        font-size: 22px;
+        padding-top: 40%;
+      }
+
+      /* 달력 */
+      .cal {
+        max-width: 340px;
+        margin: 0 auto;
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        padding: 22px 6px;
+      }
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2px;
+        text-align: center;
+        font-family: "Nanum Myeongjo", serif;
+      }
+      .cal-grid .dow {
+        font-size: 11px;
+        color: var(--ink-3);
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 4px;
+        letter-spacing: 1px;
+      }
+      .cal-grid .day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      .cal-grid .day.muted { color: transparent; }
+      .cal-grid .day.today {
+        color: var(--paper);
+        background: var(--seal);
+        border-radius: 50%;
+        font-weight: 700;
+        transform: rotate(-5deg);
+        position: relative;
+      }
+      .wedding-time {
+        text-align: center;
+        margin-top: 24px;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 15px;
+        letter-spacing: 5px;
+        color: var(--ink-2);
+      }
+      .wedding-time-kr {
+        text-align: center;
+        margin-top: 4px;
+        font-family: "Nanum Myeongjo", serif;
+        font-size: 13px;
+        letter-spacing: 6px;
+        color: var(--ink-3);
+      }
+
+      /* 지도 */
+      .map {
+        aspect-ratio: 4/3;
+        background:
+          repeating-linear-gradient(45deg, rgba(94, 74, 40, 0.06) 0 2px, transparent 2px 14px),
+          repeating-linear-gradient(-45deg, rgba(94, 74, 40, 0.04) 0 2px, transparent 2px 18px),
+          linear-gradient(135deg, #dccba3, #c7b480);
+        border: 1px solid var(--ink);
+        position: relative;
+      }
+      .map::after {
+        content: "";
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -100%);
+        width: 16px; height: 16px;
+        background: var(--seal);
+        border: 2px solid var(--paper);
+        border-radius: 50% 50% 50% 0;
+        rotate: -45deg;
+      }
+      .venue {
+        margin-top: 24px;
+        text-align: center;
+      }
+      .venue .name {
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 800;
+        font-size: 22px;
+        letter-spacing: 8px;
+        padding-left: 8px;
+      }
+      .venue .tag {
+        margin-top: 6px;
+        display: inline-block;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 12px;
+        color: var(--celadon);
+        letter-spacing: 3px;
+        border-top: 1px solid var(--celadon);
+        border-bottom: 1px solid var(--celadon);
+        padding: 2px 12px;
+      }
+      .venue .addr {
+        font-size: 13px;
+        color: var(--ink-3);
+        margin-top: 10px;
+      }
+      .pills {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .pills button {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        padding: 7px 14px;
+        font-family: "Nanum Myeongjo", serif;
+        font-size: 11px;
+        letter-spacing: 2px;
+        cursor: pointer;
+      }
+      .directions {
+        margin-top: 34px;
+      }
+      .directions .row {
+        padding: 14px 0;
+        border-top: 1px dashed var(--line);
+        display: grid;
+        grid-template-columns: 68px 1fr;
+        gap: 14px;
+      }
+      .directions .row:last-child { border-bottom: 1px dashed var(--line); }
+      .directions .k {
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        color: var(--seal);
+        font-size: 12px;
+        letter-spacing: 3px;
+      }
+      .directions .v {
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+
+      /* RSVP */
+      .rsvp form {
+        display: grid;
+        gap: 16px;
+      }
+      .rsvp label {
+        display: block;
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 4px;
+        color: var(--seal);
+        margin-bottom: 6px;
+      }
+      .rsvp input, .rsvp select {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 0;
+        font-family: inherit;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .rsvp input:focus, .rsvp select:focus {
+        outline: none;
+        border-bottom-color: var(--seal);
+      }
+      .rsvp .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .rsvp button {
+        margin-top: 14px;
+        background: var(--ink);
+        color: var(--paper);
+        border: none;
+        padding: 14px;
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 10px;
+        cursor: pointer;
+        padding-left: 20px;
+      }
+      .privacy {
+        font-size: 11px;
+        color: var(--ink-3);
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      /* 계좌 */
+      .account details {
+        border-top: 1px solid var(--ink);
+        padding: 0 4px;
+      }
+      .account details:last-child { border-bottom: 1px solid var(--ink); }
+      .account summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 4px;
+      }
+      .account summary::-webkit-details-marker { display: none; }
+      .account summary::after {
+        content: "＋";
+        color: var(--seal);
+        font-weight: 300;
+        font-size: 16px;
+      }
+      .account details[open] summary::after { content: "－"; }
+      .account .acc-row {
+        padding: 14px 0;
+        border-top: 1px dashed var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+      .account .acc-info strong {
+        display: block;
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--ink);
+        margin-bottom: 4px;
+        letter-spacing: 3px;
+      }
+      .account .copy {
+        background: var(--seal);
+        color: var(--paper);
+        border: none;
+        padding: 6px 12px;
+        font-family: "Nanum Myeongjo", serif;
+        font-size: 11px;
+        letter-spacing: 2px;
+        cursor: pointer;
+      }
+
+      /* 갤러리 — B안 에디토리얼 스타일 차용 + 한지 톤 */
+      .gallery .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 32px;
+      }
+      .gallery .section-head .no {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--ink-4);
+      }
+      .gallery .section-head .t {
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 800;
+        font-size: 26px;
+        letter-spacing: 4px;
+      }
+      .gallery .section-head .t .en {
+        display: block;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 13px;
+        letter-spacing: 4px;
+        color: var(--celadon);
+        font-weight: 300;
+        margin-top: 2px;
+      }
+      .gallery .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+      }
+      .gallery img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        filter: sepia(0.35) saturate(0.75) contrast(0.95);
+      }
+      .gallery .grid img:nth-child(3n) {
+        grid-column: span 2;
+        aspect-ratio: 2/1;
+      }
+
+      /* Footer */
+      footer {
+        padding: 54px 28px 44px;
+        text-align: center;
+      }
+      footer .eaves-foot {
+        width: 180px;
+        height: 30px;
+        color: var(--ink);
+        opacity: 0.75;
+        margin: 0 auto 16px;
+      }
+      footer .seal-foot {
+        display: inline-block;
+        width: 48px; height: 48px;
+        background: var(--seal);
+        color: var(--paper);
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 800;
+        font-size: 12px;
+        line-height: 48px;
+        letter-spacing: 2px;
+        box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--seal);
+        transform: rotate(-5deg);
+      }
+      footer .names {
+        margin-top: 18px;
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: 8px;
+        padding-left: 8px;
+      }
+      footer .names .amp {
+        color: var(--seal);
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-weight: 300;
+        letter-spacing: 0;
+      }
+      footer .date {
+        margin-top: 8px;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 12px;
+        letter-spacing: 5px;
+        color: var(--ink-3);
+      }
+
+      /* FAB */
+      .fab {
+        position: fixed;
+        right: max(16px, calc(50vw - 240px + 16px));
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        color: var(--ink-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(80, 60, 30, 0.15);
+        font-family: "Nanum Myeongjo", serif;
+        font-size: 15px;
+        z-index: 50;
+      }
+      .fab.bgm { bottom: 128px; }
+      .fab.top { bottom: 76px; }
+      .fab.font { bottom: 24px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <!-- Splash -->
+      <div class="splash" id="splash">
+        <!-- 처마 라인 (지붕 실루엣) -->
+        <svg class="eaves eaves-top" viewBox="0 0 260 44" aria-hidden="true">
+          <path d="M6 38 L34 18 L60 26 L90 10 L130 2 L170 10 L200 26 L226 18 L254 38" />
+          <line x1="6" y1="38" x2="254" y2="38" />
+          <line x1="40" y1="38" x2="40" y2="33" />
+          <line x1="90" y1="38" x2="90" y2="31" />
+          <line x1="130" y1="38" x2="130" y2="27" />
+          <line x1="170" y1="38" x2="170" y2="31" />
+          <line x1="220" y1="38" x2="220" y2="33" />
+        </svg>
+        <div class="splash-card">
+          <div class="kicker-en">Hanok Wedding</div>
+          <div class="brush">혼&nbsp;례</div>
+          <div class="sub-kr">귀한 걸음 청하옵나이다</div>
+          <div class="splash-seal">婚禮</div>
+          <div class="date">2026 · 10 · 03</div>
+          <div class="tap">◦ 터치하여 열기 ◦</div>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero" style="padding-top: 28px;">
+        <svg class="eaves hero-eaves" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10 30 L50 14 L100 20 L160 6 L220 2 L280 6 L340 20 L370 14 L390 30" />
+          <line x1="10" y1="30" x2="390" y2="30" />
+          <line x1="60" y1="30" x2="60" y2="26" />
+          <line x1="140" y1="30" x2="140" y2="23" />
+          <line x1="220" y1="30" x2="220" y2="20" />
+          <line x1="300" y1="30" x2="300" y2="23" />
+          <line x1="350" y1="30" x2="350" y2="26" />
+        </svg>
+        <div class="hero-photo">
+          <img src="https://picsum.photos/seed/womed-f-hero/960/1400" alt="" />
+        </div>
+        <div class="hero-caption">
+          <div class="hero-kicker">Our Wedding Day</div>
+          <div class="hero-names">
+            지훈<span class="amp">&amp;</span>서연
+          </div>
+          <div class="hero-date">2026 · OCT · 03 · SAT</div>
+          <div class="dday-box">D − 166</div>
+        </div>
+      </section>
+
+      <!-- 인사말 -->
+      <section>
+        <div class="kicker">Invitation</div>
+        <div class="title">모시는 글</div>
+        <div class="title-hanja">謹 告</div>
+        <div class="bar-ink"></div>
+        <p class="greeting">
+          맑은 가을 햇살 아래<br />
+          두 사람이 <em>한 가지의 연</em>을 맺어<br />
+          한옥 뜰에서 혼례를 올리고자 하오니<br /><br />
+          부디 귀한 걸음으로<br />
+          축복하여 주시기를 바랍니다.
+        </p>
+
+        <div class="couple">
+          <figure>
+            <div class="ph"><img src="https://picsum.photos/seed/womed-f-groom/400/520" alt="신랑" /></div>
+            <div class="role">新 郞</div>
+            <div class="name">박지훈</div>
+            <div class="parents">박ㅇㅇ · 김ㅇㅇ 의 장남</div>
+          </figure>
+          <div class="divider">&mdash;</div>
+          <figure>
+            <div class="ph"><img src="https://picsum.photos/seed/womed-f-bride/400/520" alt="신부" /></div>
+            <div class="role">新 婦</div>
+            <div class="name">이서연</div>
+            <div class="parents">이ㅇㅇ · 최ㅇㅇ 의 장녀</div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 날짜 -->
+      <section>
+        <div class="kicker">When</div>
+        <div class="title">예식 일시</div>
+        <div class="title-hanja">吉 日</div>
+        <div class="bar-ink"></div>
+        <div class="cal">
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="wedding-time">Saturday · 1:00 PM</div>
+        <div class="wedding-time-kr">시월 삼일 · 오후 한시</div>
+      </section>
+
+      <!-- 지도 -->
+      <section>
+        <div class="kicker">Where</div>
+        <div class="title">예식 장소</div>
+        <div class="title-hanja">禮 式 場</div>
+        <div class="bar-ink"></div>
+        <div class="map"></div>
+        <div class="venue">
+          <div class="name">북촌 한옥채</div>
+          <div class="tag">Outdoor · Hanok</div>
+          <div class="addr">서울특별시 종로구 계동길 OO</div>
+          <div class="pills">
+            <button>카카오맵</button>
+            <button>네이버지도</button>
+            <button>티맵</button>
+          </div>
+        </div>
+        <div class="directions">
+          <div class="row">
+            <div class="k">지 하 철</div>
+            <div class="v">3호선 안국역 2번 출구 도보 7분</div>
+          </div>
+          <div class="row">
+            <div class="k">자 가 용</div>
+            <div class="v">주차공간이 협소하오니 대중교통을 권해드립니다</div>
+          </div>
+          <div class="row">
+            <div class="k">버  스</div>
+            <div class="v">안국역 정류장 (109, 151, 162, 171)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="rsvp">
+        <div class="kicker">RSVP</div>
+        <div class="title">참석 회신</div>
+        <div class="title-hanja">回 信</div>
+        <div class="bar-ink"></div>
+        <form onsubmit="event.preventDefault(); alert('감사합니다');">
+          <div>
+            <label>성 함</label>
+            <input type="text" required />
+          </div>
+          <div class="row">
+            <div>
+              <label>구 분</label>
+              <select><option>신랑측</option><option>신부측</option></select>
+            </div>
+            <div>
+              <label>참석 여부</label>
+              <select><option>참석</option><option>불참</option></select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>동반 인원</label>
+              <input type="number" min="1" value="1" />
+            </div>
+            <div>
+              <label>식사 여부</label>
+              <select><option>함</option><option>안 함</option></select>
+            </div>
+          </div>
+          <div>
+            <label>연 락 처</label>
+            <input type="tel" placeholder="선택" />
+          </div>
+          <button type="submit">회&nbsp;신</button>
+          <p class="privacy">입력하신 정보는 결혼식 준비 목적 외 사용되지 않습니다.</p>
+        </form>
+      </section>
+
+      <!-- 계좌 -->
+      <section class="account">
+        <div class="kicker">Gift</div>
+        <div class="title">마음 전하실 곳</div>
+        <div class="title-hanja">賻 儀</div>
+        <div class="bar-ink"></div>
+        <details>
+          <summary>신랑측 계좌</summary>
+          <div class="acc-row">
+            <div class="acc-info">
+              <strong>박지훈</strong>
+              국민은행 123456-78-901234
+            </div>
+            <button class="copy" onclick="navigator.clipboard.writeText('12345678901234'); this.textContent='복사됨'">복사</button>
+          </div>
+          <div class="acc-row">
+            <div class="acc-info">
+              <strong>박ㅇㅇ · 父</strong>
+              농협 333-1234-5678
+            </div>
+            <button class="copy" onclick="navigator.clipboard.writeText('333123456789'); this.textContent='복사됨'">복사</button>
+          </div>
+        </details>
+        <details>
+          <summary>신부측 계좌</summary>
+          <div class="acc-row">
+            <div class="acc-info">
+              <strong>이서연</strong>
+              신한은행 110-234-567890
+            </div>
+            <button class="copy" onclick="navigator.clipboard.writeText('110234567890'); this.textContent='복사됨'">복사</button>
+          </div>
+        </details>
+      </section>
+
+      <!-- 갤러리 (B안 에디토리얼) -->
+      <section class="gallery">
+        <div class="section-head">
+          <div class="t">
+            우리의 시간
+            <span class="en">Archive.</span>
+          </div>
+          <div class="no">06</div>
+        </div>
+        <div class="grid">
+          <img src="https://picsum.photos/seed/womed-f-1/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-f-2/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-f-3/800/400" alt="" />
+          <img src="https://picsum.photos/seed/womed-f-4/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-f-5/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-f-6/800/400" alt="" />
+          <img src="https://picsum.photos/seed/womed-f-7/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-f-8/400/520" alt="" />
+        </div>
+      </section>
+
+      <footer>
+        <svg class="eaves eaves-foot" viewBox="0 0 180 30" aria-hidden="true">
+          <path d="M6 24 L32 10 L80 2 L130 10 L174 24" />
+          <line x1="6" y1="24" x2="174" y2="24" />
+          <line x1="40" y1="24" x2="40" y2="19" />
+          <line x1="90" y1="24" x2="90" y2="15" />
+          <line x1="140" y1="24" x2="140" y2="19" />
+        </svg>
+        <div class="seal-foot">婚禮</div>
+        <div class="names">지훈<span class="amp">&amp;</span>서연</div>
+        <div class="date">2026 · 10 · 03</div>
+      </footer>
+
+      <button class="fab bgm" id="bgm">♪</button>
+      <button class="fab top" id="top">↑</button>
+      <button class="fab font" id="font">가</button>
+    </div>
+
+    <script>
+      document.getElementById("splash").addEventListener("click", (e) => {
+        e.currentTarget.classList.add("hidden");
+      });
+
+      const cal = document.getElementById("calGrid");
+      ["日","月","火","水","木","金","土"].forEach((d) => {
+        const el = document.createElement("div");
+        el.className = "dow";
+        el.textContent = d;
+        cal.appendChild(el);
+      });
+      const firstDay = new Date(2026, 9, 1).getDay();
+      for (let i = 0; i < firstDay; i++) {
+        const el = document.createElement("div");
+        el.className = "day muted";
+        el.textContent = "·";
+        cal.appendChild(el);
+      }
+      for (let d = 1; d <= 31; d++) {
+        const el = document.createElement("div");
+        el.className = "day" + (d === 3 ? " today" : "");
+        el.textContent = d;
+        cal.appendChild(el);
+      }
+
+      let playing = false;
+      document.getElementById("bgm").addEventListener("click", (e) => {
+        playing = !playing;
+        e.currentTarget.textContent = playing ? "■" : "♪";
+      });
+      document.getElementById("top").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      let big = false;
+      document.getElementById("font").addEventListener("click", (e) => {
+        big = !big;
+        document.documentElement.style.setProperty("--font-scale", big ? "1.18" : "1");
+        e.currentTarget.textContent = big ? "가＋" : "가";
+      });
+    </script>
+  </body>
+</html>

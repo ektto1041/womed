@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+/*
+  디자인 토큰
+  - 색상·폰트·공간 값은 idea-f 레퍼런스를 출발값으로 사용합니다 (확정 아님).
+  - Tailwind v4 는 @theme 블록에 CSS 변수 형태로 정의하면 자동으로 유틸리티
+    클래스(`text-ink`, `bg-paper`, `font-serif-kr` 등) 가 생성됩니다.
+*/
+@theme {
+  /* 한지/먹 팔레트 */
+  --color-paper: #f3ead6;
+  --color-paper-soft: #f8f1de;
+  --color-paper-deep: #ebe0c6;
+  --color-ink: #1a1610;
+  --color-ink-2: #3c3426;
+  --color-ink-3: #6e6450;
+  --color-ink-4: #9a907a;
+  --color-seal: #9a2a2a;
+  --color-celadon: #5c7a6c;
+  --color-line: #c8b88c;
+
+  /* 콘텐츠 바깥(480px 초과 영역) 배경 */
+  --color-outside: #cdbc8e;
+
+  /* 폰트 패밀리 */
+  --font-serif-kr: 'Nanum Myeongjo', 'Gowun Batang', serif;
+  --font-sans-kr: 'Gowun Batang', 'Nanum Myeongjo', system-ui, sans-serif;
+  --font-serif-en: 'Cormorant Garamond', serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  /* 콘텐츠 프레임 최대 폭 */
+  --spacing-frame: 480px;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--color-outside);
+  color: var(--color-ink);
+  font-family: var(--font-sans-kr);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+/* 모바일 청첩장: 세로 고정 · 라이트 고정 (design.md) */
+html {
+  color-scheme: light only;
+}

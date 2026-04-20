@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>WOMED — Idea B · Monochrome Editorial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700;900&family=Pretendard:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #0a0a0a;
+        --ink-2: #3a3a3a;
+        --ink-3: #8a8a8a;
+        --line: #e5e5e5;
+        --accent: #ff3b3b;
+        --font-scale: 1;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        background: #111;
+        color: var(--ink);
+        font-family: "Pretendard", "Archivo", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        font-size: calc(15px * var(--font-scale));
+        line-height: 1.6;
+      }
+
+      .frame {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--bg);
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mono { font-family: "Space Mono", monospace; }
+      .archivo { font-family: "Archivo", sans-serif; }
+
+      /* ==== Splash ==== */
+      .splash {
+        position: fixed;
+        inset: 0;
+        background: var(--ink);
+        color: var(--bg);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 32px;
+        cursor: pointer;
+        transition: opacity 0.7s ease;
+      }
+      .splash.hidden { opacity: 0; pointer-events: none; }
+      .splash .tag {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 4px;
+        opacity: 0.5;
+      }
+      .splash .big {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 84px;
+        line-height: 0.9;
+        margin-top: auto;
+        letter-spacing: -3px;
+      }
+      .splash .big .red { color: var(--accent); }
+      .splash .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 32px;
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+      .splash .arrow {
+        font-size: 60px;
+        font-weight: 300;
+        line-height: 1;
+      }
+
+      /* ==== Hero ==== */
+      .hero {
+        position: relative;
+        height: 100vh;
+      }
+      .hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.05);
+      }
+      .hero-tag {
+        position: absolute;
+        top: 32px;
+        left: 32px;
+        z-index: 2;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: var(--bg);
+        mix-blend-mode: difference;
+      }
+      .hero-index {
+        position: absolute;
+        top: 32px;
+        right: 32px;
+        z-index: 2;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        color: var(--bg);
+        mix-blend-mode: difference;
+      }
+      .hero-bottom {
+        position: absolute;
+        left: 32px;
+        right: 32px;
+        bottom: 40px;
+        z-index: 2;
+        color: var(--bg);
+        mix-blend-mode: difference;
+      }
+      .hero-names {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 54px;
+        line-height: 0.95;
+        letter-spacing: -2px;
+      }
+      .hero-names .slash { color: var(--accent); }
+      .hero-date {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        border-top: 1px solid currentColor;
+        padding-top: 14px;
+      }
+
+      /* ==== Section base ==== */
+      section {
+        padding: 64px 32px;
+        border-bottom: 1px solid var(--line);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 32px;
+      }
+      .section-no {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--ink-3);
+      }
+      .section-title {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 32px;
+        letter-spacing: -1px;
+        line-height: 1;
+      }
+
+      /* 인사말 */
+      .greeting p {
+        font-size: 15px;
+        line-height: 1.85;
+        color: var(--ink-2);
+        font-weight: 300;
+      }
+      .greeting strong {
+        color: var(--ink);
+        font-weight: 500;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 2px;
+      }
+
+      /* 신랑/신부 */
+      .couple {
+        margin-top: 48px;
+        display: grid;
+        gap: 36px;
+      }
+      .person {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 18px;
+        align-items: center;
+      }
+      .person img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        filter: grayscale(1);
+      }
+      .person .role-line {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: var(--ink-3);
+      }
+      .person .name {
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: -1px;
+        margin-top: 4px;
+      }
+      .person .parents {
+        font-size: 12px;
+        color: var(--ink-3);
+        margin-top: 6px;
+      }
+
+      /* 날짜 */
+      .date-block {
+        padding: 48px 0 24px;
+      }
+      .date-huge {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 120px;
+        letter-spacing: -6px;
+        line-height: 0.9;
+      }
+      .date-huge .slash { color: var(--accent); }
+      .date-meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 28px;
+        border-top: 1px solid var(--ink);
+        padding-top: 18px;
+      }
+      .date-meta div .k {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--ink-3);
+      }
+      .date-meta div .v {
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        margin-top: 4px;
+      }
+      .dday-pill {
+        display: inline-block;
+        background: var(--ink);
+        color: var(--bg);
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        padding: 6px 12px;
+        margin-top: 24px;
+      }
+
+      /* 달력 */
+      .cal {
+        margin-top: 40px;
+      }
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        border-top: 1px solid var(--ink);
+        border-left: 1px solid var(--ink);
+      }
+      .cal-grid > div {
+        aspect-ratio: 1;
+        border-right: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Space Mono", monospace;
+        font-size: 13px;
+      }
+      .cal-grid .dow {
+        aspect-ratio: 2;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--ink-3);
+      }
+      .cal-grid .muted { color: var(--ink-3); opacity: 0.25; }
+      .cal-grid .today {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 700;
+      }
+
+      /* 지도 */
+      .map {
+        aspect-ratio: 4/3;
+        background:
+          repeating-linear-gradient(90deg, #eee 0 1px, transparent 1px 20px),
+          repeating-linear-gradient(0deg, #eee 0 1px, transparent 1px 20px),
+          #fafafa;
+        border: 1px solid var(--ink);
+        position: relative;
+      }
+      .map .pin {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 14px; height: 14px;
+        background: var(--accent);
+        border: 3px solid var(--ink);
+      }
+      .venue-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-top: 18px;
+        gap: 16px;
+      }
+      .venue-row .name {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 22px;
+        letter-spacing: -0.5px;
+      }
+      .venue-row .addr {
+        font-size: 12px;
+        color: var(--ink-3);
+        margin-top: 6px;
+      }
+      .venue-row .open-btn {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        padding: 8px 12px;
+        border: 1px solid var(--ink);
+        background: var(--bg);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .directions {
+        margin-top: 28px;
+        display: grid;
+        gap: 14px;
+      }
+      .directions div {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 12px;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .directions .k {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--ink-3);
+        padding-top: 3px;
+      }
+
+      /* RSVP */
+      .rsvp form {
+        display: grid;
+        gap: 4px;
+      }
+      .rsvp .fld {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .rsvp label {
+        display: block;
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--ink-3);
+        margin-bottom: 6px;
+      }
+      .rsvp input, .rsvp select {
+        width: 100%;
+        border: none;
+        background: transparent;
+        padding: 4px 0;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .rsvp input:focus, .rsvp select:focus { outline: none; }
+      .rsvp .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .rsvp button {
+        margin-top: 20px;
+        background: var(--ink);
+        color: var(--bg);
+        border: none;
+        padding: 18px;
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 4px;
+        cursor: pointer;
+      }
+      .privacy {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        color: var(--ink-3);
+        margin-top: 12px;
+        letter-spacing: 1px;
+      }
+
+      /* 계좌 */
+      .account details {
+        border-top: 1px solid var(--ink);
+        padding: 20px 0;
+      }
+      .account details:last-child { border-bottom: 1px solid var(--ink); }
+      .account summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: -0.5px;
+      }
+      .account summary::-webkit-details-marker { display: none; }
+      .account summary::after {
+        content: "[+]";
+        font-family: "Space Mono", monospace;
+        color: var(--accent);
+        font-size: 13px;
+      }
+      .account details[open] summary::after { content: "[-]"; }
+      .account .acc-row {
+        margin-top: 16px;
+        padding: 14px;
+        background: #f6f6f6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+      }
+      .account .acc-row + .acc-row { margin-top: 6px; }
+      .account .acc-info strong {
+        display: block;
+        font-family: "Archivo", sans-serif;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+      .account .copy {
+        background: var(--ink);
+        color: var(--bg);
+        border: none;
+        padding: 6px 10px;
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        cursor: pointer;
+        letter-spacing: 1px;
+      }
+
+      /* 갤러리 */
+      .gallery .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+      }
+      .gallery img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        filter: grayscale(1);
+      }
+      .gallery .grid img:nth-child(3n) {
+        grid-column: span 2;
+        aspect-ratio: 2/1;
+      }
+
+      /* Footer */
+      footer {
+        padding: 60px 32px 40px;
+        background: var(--ink);
+        color: var(--bg);
+      }
+      footer .big {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 54px;
+        line-height: 1;
+        letter-spacing: -2px;
+      }
+      footer .big .slash { color: var(--accent); }
+      footer .meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 28px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        opacity: 0.6;
+      }
+
+      /* FAB */
+      .fab {
+        position: fixed;
+        right: max(16px, calc(50vw - 240px + 16px));
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--ink);
+        background: var(--bg);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        z-index: 50;
+      }
+      .fab.bgm { bottom: 140px; }
+      .fab.top { bottom: 84px; }
+      .fab.font { bottom: 28px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <!-- Splash -->
+      <div class="splash" id="splash">
+        <div class="tag">WOMED · 2026</div>
+        <div class="big">
+          WE<br />
+          ARE<br />
+          <span class="red">GETTING</span><br />
+          MARRIED.
+        </div>
+        <div class="meta">
+          <div>
+            10/03<br />
+            <span style="opacity:0.5">PM 1:00</span>
+          </div>
+          <div class="arrow">↗</div>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero" style="padding:0;border:0;">
+        <img src="https://picsum.photos/seed/womed-b-hero/960/1600" alt="" />
+        <div class="hero-tag">WOMED · ISSUE 001</div>
+        <div class="hero-index">01 / 08</div>
+        <div class="hero-bottom">
+          <div class="hero-names">
+            JIHOON<br />
+            <span class="slash">/</span>SEOYEON
+          </div>
+          <div class="hero-date">
+            <span>2026 · 10 · 03</span>
+            <span>D−166</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 인사말 -->
+      <section class="greeting">
+        <div class="section-head">
+          <div class="section-title">
+            INVITATION.
+          </div>
+          <div class="section-no">01</div>
+        </div>
+        <p>
+          서로를 향한 마음이 하나의 <strong>약속</strong>이 되어,<br />
+          이제 한 길을 걸어가려 합니다. 귀한 걸음으로 축복해 주세요.
+        </p>
+
+        <div class="couple">
+          <div class="person">
+            <img src="https://picsum.photos/seed/womed-b-groom/300" alt="" />
+            <div>
+              <div class="role-line">GROOM · 신랑</div>
+              <div class="name">박지훈</div>
+              <div class="parents">박ㅇㅇ · 김ㅇㅇ 의 장남</div>
+            </div>
+          </div>
+          <div class="person">
+            <img src="https://picsum.photos/seed/womed-b-bride/300" alt="" />
+            <div>
+              <div class="role-line">BRIDE · 신부</div>
+              <div class="name">이서연</div>
+              <div class="parents">이ㅇㅇ · 최ㅇㅇ 의 장녀</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 날짜 -->
+      <section>
+        <div class="section-head">
+          <div class="section-title">DATE.</div>
+          <div class="section-no">02</div>
+        </div>
+        <div class="date-block">
+          <div class="date-huge">
+            10<span class="slash">/</span>03
+          </div>
+          <div class="date-meta">
+            <div>
+              <div class="k">YEAR</div>
+              <div class="v">2026</div>
+            </div>
+            <div>
+              <div class="k">DAY</div>
+              <div class="v">SAT</div>
+            </div>
+            <div>
+              <div class="k">TIME</div>
+              <div class="v">PM 1:00</div>
+            </div>
+          </div>
+          <div class="dday-pill">D − 166</div>
+        </div>
+        <div class="cal">
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </section>
+
+      <!-- 지도 -->
+      <section>
+        <div class="section-head">
+          <div class="section-title">PLACE.</div>
+          <div class="section-no">03</div>
+        </div>
+        <div class="map"><div class="pin"></div></div>
+        <div class="venue-row">
+          <div>
+            <div class="name">THE LOUNGE HALL</div>
+            <div class="addr">서울시 강남구 테헤란로 123 · 5F</div>
+          </div>
+          <button class="open-btn">OPEN MAP ↗</button>
+        </div>
+        <div class="directions">
+          <div>
+            <div class="k">SUBWAY</div>
+            <div>2호선 강남역 3번 출구 도보 5분</div>
+          </div>
+          <div>
+            <div class="k">CAR</div>
+            <div>건물 지하 1~3층 주차장 (2시간 무료)</div>
+          </div>
+          <div>
+            <div class="k">BUS</div>
+            <div>강남역 중앙차로 146, 360, 740</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="rsvp">
+        <div class="section-head">
+          <div class="section-title">RSVP.</div>
+          <div class="section-no">04</div>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Submitted.');">
+          <div class="fld">
+            <label>01 · NAME</label>
+            <input type="text" placeholder="성함" required />
+          </div>
+          <div class="fld row">
+            <div>
+              <label>02 · SIDE</label>
+              <select><option>신랑측</option><option>신부측</option></select>
+            </div>
+            <div>
+              <label>03 · ATTEND</label>
+              <select><option>참석</option><option>불참</option></select>
+            </div>
+          </div>
+          <div class="fld row">
+            <div>
+              <label>04 · HEADCOUNT</label>
+              <input type="number" min="1" value="1" />
+            </div>
+            <div>
+              <label>05 · MEAL</label>
+              <select><option>함</option><option>안 함</option></select>
+            </div>
+          </div>
+          <div class="fld">
+            <label>06 · PHONE (OPT.)</label>
+            <input type="tel" placeholder="010-" />
+          </div>
+          <button type="submit">SUBMIT →</button>
+          <p class="privacy">
+            ※ 입력 정보는 결혼식 준비 목적 외 사용되지 않습니다.
+          </p>
+        </form>
+      </section>
+
+      <!-- 계좌 -->
+      <section class="account">
+        <div class="section-head">
+          <div class="section-title">GIFT.</div>
+          <div class="section-no">05</div>
+        </div>
+        <details>
+          <summary>GROOM · 신랑측</summary>
+          <div class="acc-row">
+            <div class="acc-info">
+              <strong>박지훈</strong>
+              국민 123456-78-901234
+            </div>
+            <button class="copy" onclick="navigator.clipboard.writeText('12345678901234'); this.textContent='COPIED'">COPY</button>
+          </div>
+          <div class="acc-row">
+            <div class="acc-info">
+              <strong>박ㅇㅇ (아버지)</strong>
+              농협 333-1234-5678
+            </div>
+            <button class="copy" onclick="navigator.clipboard.writeText('333123456789'); this.textContent='COPIED'">COPY</button>
+          </div>
+        </details>
+        <details>
+          <summary>BRIDE · 신부측</summary>
+          <div class="acc-row">
+            <div class="acc-info">
+              <strong>이서연</strong>
+              신한 110-234-567890
+            </div>
+            <button class="copy" onclick="navigator.clipboard.writeText('110234567890'); this.textContent='COPIED'">COPY</button>
+          </div>
+        </details>
+      </section>
+
+      <!-- 갤러리 -->
+      <section class="gallery">
+        <div class="section-head">
+          <div class="section-title">ARCHIVE.</div>
+          <div class="section-no">06</div>
+        </div>
+        <div class="grid">
+          <img src="https://picsum.photos/seed/womed-b-1/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-b-2/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-b-3/800/400" alt="" />
+          <img src="https://picsum.photos/seed/womed-b-4/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-b-5/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-b-6/800/400" alt="" />
+          <img src="https://picsum.photos/seed/womed-b-7/400/520" alt="" />
+          <img src="https://picsum.photos/seed/womed-b-8/400/520" alt="" />
+        </div>
+      </section>
+
+      <footer>
+        <div class="big">JIHOON<br /><span class="slash">/</span>SEOYEON</div>
+        <div class="meta">
+          <span>© 2026</span>
+          <span>10 · 03</span>
+          <span>MADE WITH ♥</span>
+        </div>
+      </footer>
+
+      <!-- FAB -->
+      <button class="fab bgm" id="bgm">♪</button>
+      <button class="fab top" id="top">↑</button>
+      <button class="fab font" id="font">Aa</button>
+    </div>
+
+    <script>
+      document.getElementById("splash").addEventListener("click", (e) => {
+        e.currentTarget.classList.add("hidden");
+      });
+
+      // Calendar
+      const cal = document.getElementById("calGrid");
+      const dow = ["S", "M", "T", "W", "T", "F", "S"];
+      dow.forEach((d) => {
+        const el = document.createElement("div");
+        el.className = "dow";
+        el.textContent = d;
+        cal.appendChild(el);
+      });
+      const firstDay = new Date(2026, 9, 1).getDay();
+      for (let i = 0; i < firstDay; i++) {
+        const el = document.createElement("div");
+        el.className = "muted";
+        el.textContent = "·";
+        cal.appendChild(el);
+      }
+      for (let d = 1; d <= 31; d++) {
+        const el = document.createElement("div");
+        if (d === 3) el.className = "today";
+        el.textContent = String(d).padStart(2, "0");
+        cal.appendChild(el);
+      }
+
+      let playing = false;
+      document.getElementById("bgm").addEventListener("click", (e) => {
+        playing = !playing;
+        e.currentTarget.textContent = playing ? "■" : "♪";
+      });
+      document.getElementById("top").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      let big = false;
+      document.getElementById("font").addEventListener("click", (e) => {
+        big = !big;
+        document.documentElement.style.setProperty("--font-scale", big ? "1.15" : "1");
+        e.currentTarget.textContent = big ? "aA" : "Aa";
+      });
+    </script>
+  </body>
+</html>

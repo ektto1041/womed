@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>WOMED — Idea C · Soft Pastel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&family=Quicksand:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fbf6f1;
+        --bg-2: #f0e8e0;
+        --bg-3: #e7ded3;
+        --sage: #c7d3c3;
+        --blush: #e8c9bf;
+        --ink: #4a423b;
+        --ink-soft: #8a7e72;
+        --accent: #c2876d;
+        --font-scale: 1;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        background: var(--bg-3);
+        color: var(--ink);
+        font-family: "Quicksand", "Nanum Myeongjo", sans-serif;
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+        font-size: calc(15px * var(--font-scale));
+        line-height: 1.7;
+      }
+
+      .frame {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--bg);
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .serif { font-family: "Playfair Display", "Nanum Myeongjo", serif; }
+
+      /* ==== Splash ==== */
+      .splash {
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+        cursor: pointer;
+        transition: opacity 0.9s ease;
+        overflow: hidden;
+      }
+      .splash.hidden { opacity: 0; pointer-events: none; }
+      .splash::before {
+        content: "";
+        position: absolute;
+        width: 360px; height: 360px;
+        background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+        opacity: 0.45;
+        top: -80px; left: -80px;
+        filter: blur(20px);
+      }
+      .splash::after {
+        content: "";
+        position: absolute;
+        width: 420px; height: 420px;
+        background: radial-gradient(circle, var(--sage) 0%, transparent 70%);
+        opacity: 0.35;
+        bottom: -120px; right: -120px;
+        filter: blur(20px);
+      }
+      .splash .card {
+        background: rgba(255,255,255,0.6);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.8);
+        border-radius: 28px;
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 20px 60px rgba(194,135,109,0.12);
+      }
+      .splash .label {
+        font-family: "Quicksand", sans-serif;
+        font-size: 11px;
+        letter-spacing: 5px;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+      .splash .names {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 46px;
+        margin: 20px 0 6px;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+      .splash .and {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--accent);
+        font-size: 28px;
+      }
+      .splash .date {
+        margin-top: 20px;
+        font-family: "Playfair Display", serif;
+        font-size: 14px;
+        letter-spacing: 3px;
+        color: var(--ink-soft);
+      }
+      .splash .tap {
+        margin-top: 36px;
+        font-size: 12px;
+        letter-spacing: 4px;
+        color: var(--accent);
+        font-weight: 500;
+        animation: pulse 2.2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.5; transform: translateY(0); }
+        50% { opacity: 1; transform: translateY(-3px); }
+      }
+
+      /* ==== Hero ==== */
+      .hero {
+        position: relative;
+        height: 100vh;
+        background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+        padding: 40px 28px;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero .photo {
+        border-radius: 180px 180px 12px 12px;
+        overflow: hidden;
+        flex: 1;
+        box-shadow: 0 24px 60px rgba(74,66,59,0.15);
+      }
+      .hero .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-cap {
+        text-align: center;
+        margin-top: 24px;
+      }
+      .hero-cap .names {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 32px;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+      .hero-cap .and {
+        color: var(--accent);
+      }
+      .hero-cap .date {
+        font-family: "Quicksand", sans-serif;
+        font-size: 12px;
+        letter-spacing: 4px;
+        color: var(--ink-soft);
+        margin-top: 6px;
+      }
+      .dday-chip {
+        display: inline-block;
+        background: var(--blush);
+        color: var(--ink);
+        font-size: 12px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        margin-top: 10px;
+        letter-spacing: 2px;
+      }
+
+      /* ==== Section ==== */
+      section {
+        padding: 72px 28px;
+      }
+      section.alt { background: var(--bg-2); }
+      .kicker {
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 5px;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .title {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 32px;
+        text-align: center;
+        margin-bottom: 28px;
+        color: var(--ink);
+      }
+      .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--accent);
+        margin: 0 auto 32px;
+      }
+
+      .greeting {
+        text-align: center;
+        font-size: 15px;
+        line-height: 2;
+        color: var(--ink);
+      }
+      .greeting em {
+        font-style: italic;
+        color: var(--accent);
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+      }
+
+      /* 신랑/신부 */
+      .couple {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .couple .card {
+        background: var(--bg);
+        border-radius: 20px;
+        padding: 18px 14px 20px;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(74,66,59,0.06);
+      }
+      .couple img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+      .couple .role {
+        margin-top: 14px;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 14px;
+        color: var(--accent);
+      }
+      .couple .name {
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 20px;
+        margin-top: 4px;
+        color: var(--ink);
+        letter-spacing: 2px;
+      }
+      .couple .parents {
+        color: var(--ink-soft);
+        font-size: 11px;
+        margin-top: 4px;
+      }
+
+      /* 날짜 + 달력 */
+      .cal-card {
+        background: var(--bg);
+        border-radius: 24px;
+        padding: 28px 24px;
+        box-shadow: 0 6px 24px rgba(74,66,59,0.05);
+      }
+      .cal-head {
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 20px;
+        margin-bottom: 20px;
+        color: var(--ink);
+      }
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        text-align: center;
+        font-size: 13px;
+      }
+      .cal-grid .dow {
+        color: var(--accent);
+        font-size: 10px;
+        letter-spacing: 1px;
+        padding-bottom: 6px;
+      }
+      .cal-grid .day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: var(--ink);
+      }
+      .cal-grid .day.muted { color: transparent; }
+      .cal-grid .day.today {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      .cal-time {
+        text-align: center;
+        margin-top: 22px;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--ink-soft);
+        letter-spacing: 2px;
+      }
+
+      /* 지도 */
+      .map-card {
+        background: var(--bg);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 6px 24px rgba(74,66,59,0.05);
+      }
+      .map-img {
+        aspect-ratio: 4/3;
+        background:
+          radial-gradient(circle at 40% 60%, var(--sage) 0%, transparent 40%),
+          radial-gradient(circle at 70% 30%, var(--blush) 0%, transparent 35%),
+          linear-gradient(135deg, #f4ecde 0%, #e9dccc 100%);
+        position: relative;
+      }
+      .map-img::after {
+        content: "📍";
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 26px;
+      }
+      .map-info {
+        padding: 20px;
+        text-align: center;
+      }
+      .map-info .name {
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: 2px;
+      }
+      .map-info .addr {
+        color: var(--ink-soft);
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      .pill-row {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        background: var(--bg-2);
+        color: var(--ink);
+        border: none;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        cursor: pointer;
+      }
+      .directions {
+        margin-top: 24px;
+        display: grid;
+        gap: 10px;
+      }
+      .directions .line {
+        background: var(--bg);
+        border-radius: 16px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .directions .line .icon {
+        width: 30px; height: 30px;
+        border-radius: 50%;
+        background: var(--bg-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .directions .line .txt .k {
+        font-size: 11px;
+        color: var(--accent);
+        letter-spacing: 1px;
+      }
+      .directions .line .txt .v {
+        font-size: 13px;
+        color: var(--ink);
+        margin-top: 2px;
+      }
+
+      /* RSVP */
+      .rsvp-card {
+        background: var(--bg);
+        border-radius: 24px;
+        padding: 28px 24px;
+        box-shadow: 0 6px 24px rgba(74,66,59,0.05);
+      }
+      .rsvp-card form {
+        display: grid;
+        gap: 16px;
+      }
+      .rsvp-card label {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--accent);
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+      .rsvp-card input, .rsvp-card select {
+        width: 100%;
+        border: none;
+        background: var(--bg-2);
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .rsvp-card input:focus, .rsvp-card select:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .rsvp-card .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .rsvp-card button {
+        margin-top: 6px;
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        padding: 15px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 3px;
+        cursor: pointer;
+      }
+      .privacy {
+        text-align: center;
+        font-size: 11px;
+        color: var(--ink-soft);
+      }
+
+      /* 계좌 */
+      .account {
+        display: grid;
+        gap: 10px;
+      }
+      .account details {
+        background: var(--bg);
+        border-radius: 20px;
+        padding: 6px 20px;
+        box-shadow: 0 4px 16px rgba(74,66,59,0.04);
+      }
+      .account summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        font-family: "Nanum Myeongjo", serif;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 2px;
+      }
+      .account summary::-webkit-details-marker { display: none; }
+      .account summary::after {
+        content: "＋";
+        color: var(--accent);
+        transition: transform 0.3s;
+      }
+      .account details[open] summary::after {
+        content: "−";
+      }
+      .account .acc-row {
+        padding: 14px 0;
+        border-top: 1px dashed var(--bg-3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+      }
+      .account .acc-info strong {
+        display: block;
+        font-size: 13px;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+      .account .acc-info { color: var(--ink-soft); font-size: 12px; }
+      .account .copy {
+        background: var(--blush);
+        color: var(--ink);
+        border: none;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 11px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      /* 갤러리 */
+      .gallery .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .gallery img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 60px 28px 40px;
+        background: var(--bg-2);
+        text-align: center;
+      }
+      footer .hearts {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 28px;
+        color: var(--accent);
+      }
+      footer .date {
+        font-size: 12px;
+        letter-spacing: 4px;
+        color: var(--ink-soft);
+        margin-top: 8px;
+      }
+      footer .thanks {
+        font-size: 11px;
+        color: var(--ink-soft);
+        margin-top: 20px;
+      }
+
+      /* FAB */
+      .fab {
+        position: fixed;
+        right: max(16px, calc(50vw - 240px + 16px));
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: none;
+        background: var(--bg);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(74,66,59,0.15);
+        font-size: 15px;
+        z-index: 50;
+      }
+      .fab.bgm { bottom: 134px; }
+      .fab.top { bottom: 78px; }
+      .fab.font { bottom: 22px; font-weight: 700; font-family: "Playfair Display", serif; }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <!-- Splash -->
+      <div class="splash" id="splash">
+        <div class="card">
+          <div class="label">Wedding Day</div>
+          <div class="names">
+            Jihoon
+            <div class="and">&amp;</div>
+            Seoyeon
+          </div>
+          <div class="date">2026 · 10 · 03</div>
+          <div class="tap">✧ Tap to open ✧</div>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero" style="padding-bottom: 40px;">
+        <div class="photo">
+          <img src="https://picsum.photos/seed/womed-c-hero/800/1200" alt="" />
+        </div>
+        <div class="hero-cap">
+          <div class="names">
+            지훈 <span class="and">&amp;</span> 서연
+          </div>
+          <div class="date">2026 · 10 · 03 · SAT</div>
+          <div class="dday-chip">D − 166</div>
+        </div>
+      </section>
+
+      <!-- 인사말 -->
+      <section>
+        <div class="kicker">Invitation</div>
+        <div class="title">모시는 글</div>
+        <div class="dot"></div>
+        <p class="greeting">
+          서로를 향한 마음이<br />
+          하나의 <em>약속</em>이 되어<br />
+          이제 한 길을 걸어가려 합니다.<br /><br />
+          소중한 걸음으로<br />축복해 주세요.
+        </p>
+        <div class="couple">
+          <div class="card">
+            <img src="https://picsum.photos/seed/womed-c-groom/400/520" alt="" />
+            <div class="role">Groom</div>
+            <div class="name">박 지 훈</div>
+            <div class="parents">박ㅇㅇ · 김ㅇㅇ 의 장남</div>
+          </div>
+          <div class="card">
+            <img src="https://picsum.photos/seed/womed-c-bride/400/520" alt="" />
+            <div class="role">Bride</div>
+            <div class="name">이 서 연</div>
+            <div class="parents">이ㅇㅇ · 최ㅇㅇ 의 장녀</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 날짜 -->
+      <section class="alt">
+        <div class="kicker">When</div>
+        <div class="title">예식 일시</div>
+        <div class="dot"></div>
+        <div class="cal-card">
+          <div class="cal-head">October 2026</div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-time">Saturday · 1:00 PM</div>
+        </div>
+      </section>
+
+      <!-- 지도 -->
+      <section>
+        <div class="kicker">Where</div>
+        <div class="title">예식 장소</div>
+        <div class="dot"></div>
+        <div class="map-card">
+          <div class="map-img"></div>
+          <div class="map-info">
+            <div class="name">더 라운지 홀</div>
+            <div class="addr">서울 강남구 테헤란로 123 · 5F</div>
+            <div class="pill-row">
+              <button class="pill">카카오맵</button>
+              <button class="pill">네이버지도</button>
+              <button class="pill">티맵</button>
+            </div>
+          </div>
+        </div>
+        <div class="directions">
+          <div class="line">
+            <div class="icon">🚇</div>
+            <div class="txt">
+              <div class="k">지하철</div>
+              <div class="v">2호선 강남역 3번 출구 도보 5분</div>
+            </div>
+          </div>
+          <div class="line">
+            <div class="icon">🚗</div>
+            <div class="txt">
+              <div class="k">자가용</div>
+              <div class="v">건물 지하 1~3층 주차장 (2시간 무료)</div>
+            </div>
+          </div>
+          <div class="line">
+            <div class="icon">🚌</div>
+            <div class="txt">
+              <div class="k">버스</div>
+              <div class="v">강남역 중앙차로 146, 360, 740</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="alt">
+        <div class="kicker">RSVP</div>
+        <div class="title">참석 의사 전달</div>
+        <div class="dot"></div>
+        <div class="rsvp-card">
+          <form onsubmit="event.preventDefault(); alert('감사합니다 🌿');">
+            <div>
+              <label>성함</label>
+              <input type="text" placeholder="성함을 입력해 주세요" required />
+            </div>
+            <div class="row">
+              <div>
+                <label>구분</label>
+                <select><option>신랑측</option><option>신부측</option></select>
+              </div>
+              <div>
+                <label>참석</label>
+                <select><option>참석</option><option>불참</option></select>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>인원수</label>
+                <input type="number" min="1" value="1" />
+              </div>
+              <div>
+                <label>식사</label>
+                <select><option>함</option><option>안 함</option></select>
+              </div>
+            </div>
+            <div>
+              <label>연락처 (선택)</label>
+              <input type="tel" placeholder="010-" />
+            </div>
+            <button type="submit">마음 전하기</button>
+            <p class="privacy">
+              입력하신 정보는 결혼식 준비 목적 외 사용되지 않습니다.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 계좌 -->
+      <section>
+        <div class="kicker">Gift</div>
+        <div class="title">마음 전하실 곳</div>
+        <div class="dot"></div>
+        <div class="account">
+          <details>
+            <summary>신랑측 계좌번호</summary>
+            <div class="acc-row">
+              <div class="acc-info">
+                <strong>박지훈</strong>
+                국민 123456-78-901234
+              </div>
+              <button class="copy" onclick="navigator.clipboard.writeText('12345678901234'); this.textContent='✓ 복사'">복사</button>
+            </div>
+            <div class="acc-row">
+              <div class="acc-info">
+                <strong>박ㅇㅇ · 아버지</strong>
+                농협 333-1234-5678
+              </div>
+              <button class="copy" onclick="navigator.clipboard.writeText('333123456789'); this.textContent='✓ 복사'">복사</button>
+            </div>
+          </details>
+          <details>
+            <summary>신부측 계좌번호</summary>
+            <div class="acc-row">
+              <div class="acc-info">
+                <strong>이서연</strong>
+                신한 110-234-567890
+              </div>
+              <button class="copy" onclick="navigator.clipboard.writeText('110234567890'); this.textContent='✓ 복사'">복사</button>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 갤러리 -->
+      <section class="alt gallery">
+        <div class="kicker">Gallery</div>
+        <div class="title">우리의 순간</div>
+        <div class="dot"></div>
+        <div class="grid">
+          <img src="https://picsum.photos/seed/womed-c-1/300" alt="" />
+          <img src="https://picsum.photos/seed/womed-c-2/300" alt="" />
+          <img src="https://picsum.photos/seed/womed-c-3/300" alt="" />
+          <img src="https://picsum.photos/seed/womed-c-4/300" alt="" />
+          <img src="https://picsum.photos/seed/womed-c-5/300" alt="" />
+          <img src="https://picsum.photos/seed/womed-c-6/300" alt="" />
+          <img src="https://picsum.photos/seed/womed-c-7/300" alt="" />
+          <img src="https://picsum.photos/seed/womed-c-8/300" alt="" />
+          <img src="https://picsum.photos/seed/womed-c-9/300" alt="" />
+        </div>
+      </section>
+
+      <footer>
+        <div class="hearts">Jihoon &amp; Seoyeon</div>
+        <div class="date">2026 · 10 · 03</div>
+        <div class="thanks">with all our love ♡</div>
+      </footer>
+
+      <!-- FAB -->
+      <button class="fab bgm" id="bgm">♪</button>
+      <button class="fab top" id="top">↑</button>
+      <button class="fab font" id="font">Aa</button>
+    </div>
+
+    <script>
+      document.getElementById("splash").addEventListener("click", (e) => {
+        e.currentTarget.classList.add("hidden");
+      });
+
+      const cal = document.getElementById("calGrid");
+      ["S","M","T","W","T","F","S"].forEach((d) => {
+        const el = document.createElement("div");
+        el.className = "dow";
+        el.textContent = d;
+        cal.appendChild(el);
+      });
+      const firstDay = new Date(2026, 9, 1).getDay();
+      for (let i = 0; i < firstDay; i++) {
+        const el = document.createElement("div");
+        el.className = "day muted";
+        el.textContent = "·";
+        cal.appendChild(el);
+      }
+      for (let d = 1; d <= 31; d++) {
+        const el = document.createElement("div");
+        el.className = "day" + (d === 3 ? " today" : "");
+        el.textContent = d;
+        cal.appendChild(el);
+      }
+
+      let playing = false;
+      document.getElementById("bgm").addEventListener("click", (e) => {
+        playing = !playing;
+        e.currentTarget.textContent = playing ? "⏸" : "♪";
+      });
+      document.getElementById("top").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      let big = false;
+      document.getElementById("font").addEventListener("click", (e) => {
+        big = !big;
+        document.documentElement.style.setProperty("--font-scale", big ? "1.15" : "1");
+        e.currentTarget.textContent = big ? "aA" : "Aa";
+      });
+    </script>
+  </body>
+</html>
