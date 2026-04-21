@@ -39,6 +39,7 @@ design.md 기반 확정 기술 스택.
 - 모던 · 미니멀 톤에 적합
 - 반응형 (`sm:`, `md:`) 단순, 다크모드·가로모드 미지원이라 variant 고민 적음
 - 사용자 Tailwind 경험 없음 — 클래스명 암기는 Claude Code 지원으로 커버
+- 실제 사용 중인 커스텀 토큰·유틸리티 목록은 [tailwind-classes.md](./tailwind-classes.md) 참고
 
 ## 4. 애니메이션
 

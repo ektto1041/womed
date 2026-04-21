@@ -112,12 +112,12 @@ firebase login
 
 작업 완료되면 아래를 확인:
 
-- [ ] Firebase 콘솔에서 프로젝트 생성됨
-- [ ] 웹 앱 등록됨 (`firebaseConfig` 객체 확보)
-- [ ] Firestore 활성화 (리전: `asia-northeast3`, 테스트 모드)
-- [ ] Authentication 의 "익명" 제공업체 사용 설정 ON
-- [ ] Hosting "시작하기" 완료
-- [ ] 프로젝트 루트에 `.env.local` 생성하고 6개 `VITE_FIREBASE_*` 키 기입
-- [ ] (선택) `firebase-tools` 전역 설치 및 `firebase login` 완료
+- [x] Firebase 콘솔에서 프로젝트 생성됨
+- [x] 웹 앱 등록됨 (`firebaseConfig` 객체 확보)
+- [x] Firestore 활성화 (리전: `asia-northeast3`, 테스트 모드)
+- [x] Authentication 의 "익명" 제공업체 사용 설정 ON
+- [x] Hosting "시작하기" 완료
+- [x] 프로젝트 루트에 `.env.local` 생성하고 6개 `VITE_FIREBASE_*` 키 기입
+- [x] (선택) `firebase-tools` 전역 설치 및 `firebase login` 완료
 
 완료 시 "Firebase 준비 끝" 이라고 알려주시면 저는 코드에서 이 값들을 읽어 Firebase 초기화를 진행합니다.

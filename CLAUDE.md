@@ -11,11 +11,13 @@
 
 프로젝트 결정사항은 아래 문서가 단일 출처(single source of truth)입니다. **코드 · 파일 · 제안은 모두 이 문서의 결정을 따릅니다.**
 
-| 문서                                                     | 역할                                                 |
-| -------------------------------------------------------- | ---------------------------------------------------- |
-| [.claude/docs/design.md](.claude/docs/design.md)         | 기획 · 화면 구성 · 기능 목록 · 디자인 톤             |
-| [.claude/docs/tech-stack.md](.claude/docs/tech-stack.md) | 기술 스택 · 라이브러리 · 배포 · 초기 셋업 체크리스트 |
-| [.claude/demo/README.md](.claude/demo/README.md)         | 디자인 시안(a~f) · 레퍼런스 (확정 아님)              |
+| 문서                                                                 | 역할                                                 |
+| -------------------------------------------------------------------- | ---------------------------------------------------- |
+| [.claude/docs/design.md](.claude/docs/design.md)                     | 기획 · 화면 구성 · 기능 목록 · 디자인 톤             |
+| [.claude/docs/tech-stack.md](.claude/docs/tech-stack.md)             | 기술 스택 · 라이브러리 · 배포 · 초기 셋업 체크리스트 |
+| [.claude/docs/conventions.md](.claude/docs/conventions.md)           | 코드 컨벤션 (barrel 파일 · 네이밍 · HMR 경계 등)     |
+| [.claude/docs/tailwind-classes.md](.claude/docs/tailwind-classes.md) | 사용 중인 Tailwind 커스텀 토큰 · 유틸리티 레퍼런스   |
+| [.claude/demo/README.md](.claude/demo/README.md)                     | 디자인 시안(a~f) · 레퍼런스 (확정 아님)              |
 
 문서와 실제 코드가 어긋나면 **문서를 기준**으로 정렬합니다. 문서를 바꿔야 할 일이 생기면 구현에 앞서 먼저 갱신합니다.
 
@@ -45,6 +47,8 @@
 ## 작업 방침
 
 - **간결성 우선**: 청첩장은 일회성·단일 페이지 프로젝트. 과도한 추상화·레이어링·제네릭한 helper 는 피합니다.
+- **코드 컨벤션**: [conventions.md](.claude/docs/conventions.md) 준수. 특히 **디렉토리별 `index.ts` 배럴 + 명시적 named export (와일드카드 금지)** 는 기본 원칙입니다.
+- **Tailwind 클래스 문서화**: 코드에 새로운 Tailwind 클래스(커스텀 토큰·기본 유틸리티·임의 값 포함) 를 도입하면 [tailwind-classes.md](.claude/docs/tailwind-classes.md) 의 해당 카테고리 표에 같은 커밋 내에서 추가합니다. 이미 문서에 있는 클래스만 사용했다면 갱신 불필요.
 - **YAGNI**: 회원가입/로그인·다국어·관리자 대시보드·PWA 오프라인 등은 명시적으로 제외. 필요 기능은 design.md 의 "기능 목록 (MVP)" 에만 한정합니다.
 - **이미지**: 실제 사진이 들어올 때까지 `picsum.photos` placeholder 사용. 실사진 교체 시 AVIF/WebP 파이프라인 적용.
 - **Framer Motion 숙련도**: 사용자가 숙련도가 낮으므로, CSS 로 가능한 애니메이션(단순 페이드·트랜지션·아코디언)은 CSS 로 처리하고, parallax-lite·스크롤 연동 등 꼭 필요한 곳에만 Framer Motion 사용.
